@@ -230,7 +230,7 @@ impl MicStream {
             drop(stream);
             if let Ok(mut g) = chunker.lock() {
                 g.flush_chunk();
-            }
+            };
         });
 
         match init_rx.recv() {
