@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AuraKey Settings</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>AuraKey</h1>
+        <p class="subtitle">Real-time voice typing with Gemini Transcribe Live 1</p>
+      </header>
+
+      <form id="settingsForm" class="card">
+        <div class="field">
+          <div class="label-row">
+            <label for="apiKey">Gemini API key</label>
+            <span id="keyBadge" class="badge">Not set</span>
+          </div>
+          <input id="apiKey" type="password" placeholder="Leave blank to keep saved key" autocomplete="off" />
+          <p class="hint">Stored in Windows Credential Manager. Never saved in plain JSON.</p>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="mode">Transcription mode</label>
+            <select id="mode">
+              <option value="SMART">SMART (clean and format)</option>
+              <option value="VERBATIM">VERBATIM (word for word)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="pasteShortcut">Paste shortcut</label>
+            <select id="pasteShortcut">
+              <option value="ctrl+v">Ctrl+V (most apps)</option>
+              <option value="ctrl+shift+v">Ctrl+Shift+V (terminals)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="hotkey">Global hotkey</label>
+            <input id="hotkey" type="text" placeholder="Ctrl+Shift+Space" />
+          </div>
+
+          <div class="field">
+            <label for="languages">Language hints</label>
+            <input id="languages" type="text" placeholder="Auto (or en-US, bn-BD)" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="vocab">Custom vocabulary (one term per line)</label>
+          <textarea id="vocab" rows="3" placeholder="AuraKey&#10;Kubernetes&#10;BigQuery"></textarea>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="autoPaste" type="checkbox" checked />
+          <span>Paste final text automatically into the active app</span>
+        </label>
+
+        <div class="actions">
+          <button id="saveBtn" type="submit" class="primary-btn">Save settings</button>
+          <span id="saveMsg" class="save-msg" role="status"></span>
+        </div>
+      </form>
+
+      <section class="card">
+        <h2>Recent dictations</h2>
+        <div id="historyList" class="history-list">
+          <p class="empty">No dictations yet. Click Record on the floating pill to start.</p>
+        </div>
+      </section>
+    </main>
+    <script src="settings.js"></script>
+  </body>
+</html>
